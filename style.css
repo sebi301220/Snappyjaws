@@ -1,0 +1,64 @@
+/* Tap to Speak — Assistive PWA Styles (v2.3 smaller tiles) */
+:root { --bg:#121212; --text:#FFFFFF; --muted:#B0BEC5; --accent:#1E88E5; --tile-color:#3949AB; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+html { font-size: 18px; }
+body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--text); }
+
+.topbar { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 1rem; position:sticky; top:0; z-index:10; background:rgba(0,0,0,.6); backdrop-filter: blur(6px); }
+.app-title { margin:0; font-size:1.4rem; }
+.controls { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+.control { font-size:1rem; }
+
+.tiles { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:.6rem; padding:.6rem; align-items:start; }
+.tile { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.45rem; min-height: 16vh; border:none; border-radius:16px; cursor:pointer; padding:.7rem; text-align:center; background:var(--tile-color); color:#fff; box-shadow:0 5px 16px rgba(0,0,0,.25); }
+.tile:active { transform: scale(.98); }
+.tile .icon { width: 28%; max-width: 140px; }
+.tile .icon svg { width:100%; height:auto; }
+.tile .label { font-size:1.3rem; line-height:1.15; }
+.tile .label .secondary { display:block; color:#e0f2f1; font-size:.95rem; }
+.tile.panic { outline:3px solid #FFCDD2; }
+
+.output { position:sticky; bottom:0; left:0; right:0; z-index:20; background:#1f2937; color:#fff; padding:.7rem 1rem; border-top:1px solid #334155; display:flex; justify-content:center; align-items:center; min-height:2.8rem; font-size:1.1rem; }
+.output::before { content:'Last: '; color:var(--muted); margin-right:.3rem; }
+
+/* Pager (portrait) */
+.pager { position:sticky; bottom:2.8rem; left:0; right:0; display:flex; align-items:center; justify-content:center; gap:.5rem; padding:.35rem; background:transparent; }
+.pager-btn { background:#374151; color:#fff; border:none; border-radius:12px; padding:.4rem .65rem; font-size:1rem; }
+.dots { display:flex; gap:.35rem; }
+.dots .dot { width:9px; height:9px; border-radius:50%; background:#4B5563; }
+.dots .dot.active { background:#1E88E5; }
+
+/* Modal */
+.modal { position: fixed; inset: 0; display:none; place-items:center; background: rgba(0,0,0,.5); }
+.modal.open { display:grid; }
+.modal-content { background:#0b1020; color:#fff; max-width: 640px; width: 92vw; border-radius: 16px; padding: 1rem; box-shadow: 0 12px 36px rgba(0,0,0,.4); }
+.row { display:flex; gap:.5rem; margin:.5rem 0; }
+.row.right { justify-content: flex-end; }
+.small { color: var(--muted); }
+input, select, button { font-size:1rem; padding:.6rem .8rem; border-radius:12px; border:1px solid #334155; background:#0f172a; color:#fff; }
+button { background:var(--accent); border:none; cursor:pointer; }
+button:hover { filter:brightness(1.1); }
+
+/* Accessibility toggles */
+.big-text .tile { min-height: 22vh; }
+.big-text .tile .label { font-size: 1.7rem; }
+.big-text .topbar .control, .big-text .app-title { font-size: 1.45rem; }
+.big-text html { font-size: 20px; }
+
+.high-contrast { --bg:#000; --text:#fff; --muted:#bbb; }
+.high-contrast .tile { box-shadow:none; }
+.high-contrast .output { background:#000; border-top:1px solid #444; }
+
+/* Portrait: force Yes/No/I-dont-know to share a row; others span full row */
+@media (orientation: portrait) {
+  .tiles { grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; }
+  .tile { grid-column: span 3; }
+  .tile.yn-group { grid-column: span 1; }
+}
+
+/* Landscape: show all tiles, hide pager; smaller tiles */
+@media (orientation: landscape) {
+  .pager { display:none; }
+  .tile { min-height: 12vh; }
+}
